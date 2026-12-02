@@ -403,11 +403,137 @@ namespace FamilyShow.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Masquer les ancêtres.
+        /// </summary>
+        internal static string Diagram_HideAncestors {
+            get {
+                return ResourceManager.GetString("Diagram_HideAncestors", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Masquer les oncles et tantes.
+        /// </summary>
+        internal static string Diagram_HideAuntsAndUncles {
+            get {
+                return ResourceManager.GetString("Diagram_HideAuntsAndUncles", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Masquer le conjoint actuel.
+        /// </summary>
+        internal static string Diagram_HideCurrentSpouse {
+            get {
+                return ResourceManager.GetString("Diagram_HideCurrentSpouse", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Masquer les dates.
+        /// </summary>
+        internal static string Diagram_HideDates {
+            get {
+                return ResourceManager.GetString("Diagram_HideDates", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Masquer les descendants.
+        /// </summary>
+        internal static string Diagram_HideDescendants {
+            get {
+                return ResourceManager.GetString("Diagram_HideDescendants", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Masquer les personnes filtrées.
+        /// </summary>
+        internal static string Diagram_HideFiltered {
+            get {
+                return ResourceManager.GetString("Diagram_HideFiltered", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Masquer la belle-famille.
+        /// </summary>
+        internal static string Diagram_HideInLaws {
+            get {
+                return ResourceManager.GetString("Diagram_HideInLaws", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Masquer les anciens conjoints.
+        /// </summary>
+        internal static string Diagram_HidePreviousSpouses {
+            get {
+                return ResourceManager.GetString("Diagram_HidePreviousSpouses", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Masquer les frères et sœurs.
+        /// </summary>
+        internal static string Diagram_HideSiblings {
+            get {
+                return ResourceManager.GetString("Diagram_HideSiblings", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Afficher toutes les générations.
+        /// </summary>
+        internal static string Diagram_ShowAllGenerations {
+            get {
+                return ResourceManager.GetString("Diagram_ShowAllGenerations", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Afficher les liens de filiation.
+        /// </summary>
+        internal static string Diagram_ShowBloodlines {
+            get {
+                return ResourceManager.GetString("Diagram_ShowBloodlines", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Afficher le contour des générations.
+        /// </summary>
+        internal static string Diagram_ShowGenerationOutline {
+            get {
+                return ResourceManager.GetString("Diagram_ShowGenerationOutline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Afficher uniquement la famille proche.
+        /// </summary>
+        internal static string Diagram_ShowImmediateFamily {
+            get {
+                return ResourceManager.GetString("Diagram_ShowImmediateFamily", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Afficher le plan de l&apos;arbre.
         /// </summary>
         internal static string Diagram_ShowOutline {
             get {
                 return ResourceManager.GetString("Diagram_ShowOutline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Afficher les photos.
+        /// </summary>
+        internal static string Diagram_ShowPhotos {
+            get {
+                return ResourceManager.GetString("Diagram_ShowPhotos", resourceCulture);
             }
         }
         

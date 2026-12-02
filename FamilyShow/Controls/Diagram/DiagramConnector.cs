@@ -137,6 +137,10 @@ namespace FamilyShow.Controls.Diagram
     // Pen to draw connector line.
     private Pen resourcePen;
 
+    public bool ShowDates { get; set; } = true;
+    public bool ShowBloodlines { get; set; }
+    public bool HideFiltered { get; set; }
+
     #endregion
 
     /// <summary>
@@ -258,6 +262,9 @@ namespace FamilyShow.Controls.Diagram
           end.Node.Visibility != Visibility.Visible)
         return false;
 
+      if (HideFiltered && NewFilteredState)
+        return false;
+
       // First check if the filtered state has changed, an animation
       // if created if the state has changed which is used for all 
       // connection drawing.
@@ -322,11 +329,23 @@ namespace FamilyShow.Controls.Diagram
   /// </summary>
   public class ChildDiagramConnector : DiagramConnector
   {
+    private readonly bool isBloodline;
+
     public ChildDiagramConnector(DiagramConnectorNode startConnector,
         DiagramConnectorNode endConnector) : base(startConnector, endConnector)
     {
       // Get the pen that is used to draw the connection line.
       ResourcePen = (Pen)Application.Current.TryFindResource("ChildConnectionPen");
+      foreach (Relationship relationship in startConnector.Node.Person.Relationships)
+      {
+        if (relationship is ChildRelationship childRelationship &&
+            childRelationship.RelationTo == endConnector.Node.Person &&
+            childRelationship.ParentChildModifier == ParentChildModifier.Natural)
+        {
+          isBloodline = true;
+          break;
+        }
+      }
     }
 
     /// <summary>
@@ -338,7 +357,12 @@ namespace FamilyShow.Controls.Diagram
       if (!base.Draw(drawingContext))
         return false;
 
-      drawingContext.DrawLine(Pen, StartNode.Center, EndNode.Center);
+      Pen linePen = Pen;
+      if (ShowBloodlines && isBloodline)
+      {
+        linePen = new Pen(Brushes.Firebrick, linePen.Thickness);
+      }
+      drawingContext.DrawLine(linePen, StartNode.Center, EndNode.Center);
       return true;
     }
   }
@@ -381,7 +405,7 @@ namespace FamilyShow.Controls.Diagram
         if (married)
         {
           SpouseRelationship rel = StartNode.Node.Person.GetSpouseRelationship(EndNode.Node.Person);
-          if (rel != null)
+          if (ShowDates && rel != null)
             return rel.MarriageDate;
         }
         return null;

@@ -208,6 +208,20 @@
 	<data name="FamilyData_AgeDistribution" xml:space="preserve"><value>Distribución por edades</value></data>
 	<data name="FamilyData_Birthdays" xml:space="preserve"><value>Cumpleaños</value></data>
 	<data name="Filter_Clear" xml:space="preserve"><value>Borrar el texto del filtro</value></data>
+	<data name="Diagram_ShowImmediateFamily" xml:space="preserve"><value>Mostrar solo la familia inmediata</value></data>
+	<data name="Diagram_ShowAllGenerations" xml:space="preserve"><value>Mostrar todas las generaciones</value></data>
+	<data name="Diagram_HideDescendants" xml:space="preserve"><value>Ocultar descendientes</value></data>
+	<data name="Diagram_HideAncestors" xml:space="preserve"><value>Ocultar antepasados</value></data>
+	<data name="Diagram_HideSiblings" xml:space="preserve"><value>Ocultar hermanos</value></data>
+	<data name="Diagram_HideAuntsAndUncles" xml:space="preserve"><value>Ocultar tíos y tías</value></data>
+	<data name="Diagram_HideInLaws" xml:space="preserve"><value>Ocultar familia política</value></data>
+	<data name="Diagram_HideCurrentSpouse" xml:space="preserve"><value>Ocultar cónyuge actual</value></data>
+	<data name="Diagram_HidePreviousSpouses" xml:space="preserve"><value>Ocultar cónyuges anteriores</value></data>
+	<data name="Diagram_HideDates" xml:space="preserve"><value>Ocultar fechas</value></data>
+	<data name="Diagram_ShowPhotos" xml:space="preserve"><value>Mostrar fotos</value></data>
+	<data name="Diagram_ShowGenerationOutline" xml:space="preserve"><value>Mostrar contorno de generaciones</value></data>
+	<data name="Diagram_ShowBloodlines" xml:space="preserve"><value>Mostrar líneas de sangre</value></data>
+	<data name="Diagram_HideFiltered" xml:space="preserve"><value>Ocultar personas filtradas</value></data>
 	<data name="Diagram_ShowOutline" xml:space="preserve"><value>Mostrar el esquema del árbol</value></data>
 	<data name="Diagram_AddPersonAs" xml:space="preserve"><value>Añadir una persona como</value></data>
 	<data name="Dialog_AllFiles" xml:space="preserve"><value>Todos los archivos (*.*)</value></data>

@@ -229,6 +229,20 @@
   <data name="FamilyData_AgeDistribution" xml:space="preserve"><value>Répartition des âges</value></data>
   <data name="FamilyData_Birthdays" xml:space="preserve"><value>Anniversaires</value></data>
   <data name="Filter_Clear" xml:space="preserve"><value>Effacer le filtre</value></data>
+  <data name="Diagram_ShowImmediateFamily" xml:space="preserve"><value>Afficher uniquement la famille proche</value></data>
+  <data name="Diagram_ShowAllGenerations" xml:space="preserve"><value>Afficher toutes les générations</value></data>
+  <data name="Diagram_HideDescendants" xml:space="preserve"><value>Masquer les descendants</value></data>
+  <data name="Diagram_HideAncestors" xml:space="preserve"><value>Masquer les ancêtres</value></data>
+  <data name="Diagram_HideSiblings" xml:space="preserve"><value>Masquer les frères et sœurs</value></data>
+  <data name="Diagram_HideAuntsAndUncles" xml:space="preserve"><value>Masquer les oncles et tantes</value></data>
+  <data name="Diagram_HideInLaws" xml:space="preserve"><value>Masquer la belle-famille</value></data>
+  <data name="Diagram_HideCurrentSpouse" xml:space="preserve"><value>Masquer le conjoint actuel</value></data>
+  <data name="Diagram_HidePreviousSpouses" xml:space="preserve"><value>Masquer les anciens conjoints</value></data>
+  <data name="Diagram_HideDates" xml:space="preserve"><value>Masquer les dates</value></data>
+  <data name="Diagram_ShowPhotos" xml:space="preserve"><value>Afficher les photos</value></data>
+  <data name="Diagram_ShowGenerationOutline" xml:space="preserve"><value>Afficher le contour des générations</value></data>
+  <data name="Diagram_ShowBloodlines" xml:space="preserve"><value>Afficher les liens de filiation</value></data>
+  <data name="Diagram_HideFiltered" xml:space="preserve"><value>Masquer les personnes filtrées</value></data>
   <data name="Diagram_ShowOutline" xml:space="preserve"><value>Afficher le plan de l'arbre</value></data>
   <data name="Diagram_AddPersonAs" xml:space="preserve"><value>Ajouter une personne en tant que</value></data>
   <data name="Dialog_AllFiles" xml:space="preserve"><value>Tous les fichiers (*.*)</value></data>

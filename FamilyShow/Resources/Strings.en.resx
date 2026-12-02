@@ -229,6 +229,20 @@
   <data name="FamilyData_AgeDistribution" xml:space="preserve"><value>Age Distributions</value></data>
   <data name="FamilyData_Birthdays" xml:space="preserve"><value>Birthdays</value></data>
   <data name="Filter_Clear" xml:space="preserve"><value>Clear Filter Text</value></data>
+  <data name="Diagram_ShowImmediateFamily" xml:space="preserve"><value>Show immediate family only</value></data>
+  <data name="Diagram_ShowAllGenerations" xml:space="preserve"><value>Show all generations</value></data>
+  <data name="Diagram_HideDescendants" xml:space="preserve"><value>Hide descendants</value></data>
+  <data name="Diagram_HideAncestors" xml:space="preserve"><value>Hide ancestors</value></data>
+  <data name="Diagram_HideSiblings" xml:space="preserve"><value>Hide siblings</value></data>
+  <data name="Diagram_HideAuntsAndUncles" xml:space="preserve"><value>Hide aunts and uncles</value></data>
+  <data name="Diagram_HideInLaws" xml:space="preserve"><value>Hide in-laws</value></data>
+  <data name="Diagram_HideCurrentSpouse" xml:space="preserve"><value>Hide current spouse</value></data>
+  <data name="Diagram_HidePreviousSpouses" xml:space="preserve"><value>Hide previous spouses</value></data>
+  <data name="Diagram_HideDates" xml:space="preserve"><value>Hide dates</value></data>
+  <data name="Diagram_ShowPhotos" xml:space="preserve"><value>Show photos</value></data>
+  <data name="Diagram_ShowGenerationOutline" xml:space="preserve"><value>Show generation outline</value></data>
+  <data name="Diagram_ShowBloodlines" xml:space="preserve"><value>Show bloodlines</value></data>
+  <data name="Diagram_HideFiltered" xml:space="preserve"><value>Hide filtered</value></data>
   <data name="Diagram_ShowOutline" xml:space="preserve"><value>Show Diagram Outline</value></data>
   <data name="Diagram_AddPersonAs" xml:space="preserve"><value>Add new person as</value></data>
   <data name="Dialog_AllFiles" xml:space="preserve"><value>All Files (*.*)</value></data>

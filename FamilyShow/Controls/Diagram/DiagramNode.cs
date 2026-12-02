@@ -72,6 +72,10 @@ namespace FamilyShow
     // its still displayed but in a dim state.
     private bool isFiltered;
 
+    private bool showDates = true;
+    private bool showPhotos;
+    private ImageBrush photoBrush;
+
     #endregion
 
     #region properties
@@ -81,7 +85,7 @@ namespace FamilyShow
     /// </summary>
     public Brush NodeFill
     {
-      get { return GetBrushResource("Fill"); }
+      get { return (showPhotos && photoBrush != null) ? photoBrush : GetBrushResource("Fill"); }
     }
 
     /// <summary>
@@ -156,6 +160,32 @@ namespace FamilyShow
     }
 
     /// <summary>
+    /// Gets or sets whether date information is shown below the person.
+    /// </summary>
+    public bool ShowDates
+    {
+      get { return showDates; }
+      set
+      {
+        showDates = value;
+        UpdateBottomLabel();
+      }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the person's avatar is used in the diagram.
+    /// </summary>
+    public bool ShowPhotos
+    {
+      get { return showPhotos; }
+      set
+      {
+        showPhotos = value;
+        UpdatePhotoBrush();
+      }
+    }
+
+    /// <summary>
     /// Born, died and age information. 
     /// </summary>
     private string DateInformation
@@ -223,6 +253,7 @@ namespace FamilyShow
       {
         person = value;
         DataContext = this;
+        UpdatePhotoBrush();
 
         // Update the template to reflect the gender.
         UpdateTemplate();
@@ -495,8 +526,27 @@ namespace FamilyShow
     /// </summary>
     private void UpdateBottomLabel()
     {
-      string label = string.Format(CultureInfo.CurrentCulture, "{0}\r{1}", person.FullName, DateInformation);
+      string label = showDates
+          ? string.Format(CultureInfo.CurrentCulture, "{0}\r{1}", person.FullName, DateInformation)
+          : person.FullName;
       BottomLabel = label;
+    }
+
+    private void UpdatePhotoBrush()
+    {
+      photoBrush = null;
+      if (showPhotos && person != null && person.HasAvatar)
+      {
+        object image = new ImageConverter().Convert(
+            person.Avatar, typeof(ImageSource), null, CultureInfo.CurrentUICulture);
+        if (image is ImageSource imageSource)
+        {
+          photoBrush = new ImageBrush(imageSource)
+          {
+            Stretch = Stretch.UniformToFill
+          };
+        }
+      }
     }
   }
 }

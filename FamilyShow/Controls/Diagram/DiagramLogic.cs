@@ -30,7 +30,20 @@ namespace FamilyShow.Controls.Diagram
     private RoutedEventHandler nodeClickHandler;
 
     // Filter year for nodes and connectors.
-    private double displayYear;
+    private double displayYear = DateTime.Now.Year;
+
+    public int MaximumGenerations { get; set; } = int.MaxValue;
+    public bool HideAncestors { get; set; }
+    public bool HideDescendants { get; set; }
+    public bool HideSiblings { get; set; }
+    public bool HideAuntsAndUncles { get; set; }
+    public bool HideInLaws { get; set; }
+    public bool HideCurrentSpouse { get; set; }
+    public bool HidePreviousSpouses { get; set; }
+    public bool ShowDates { get; set; } = true;
+    public bool ShowPhotos { get; set; }
+    public bool ShowBloodlines { get; set; }
+    public bool HideFiltered { get; set; }
 
     #endregion
 
@@ -232,6 +245,9 @@ namespace FamilyShow.Controls.Diagram
       DiagramNode node = new DiagramNode();
       node.Person = person;
       node.Type = type;
+      node.ShowDates = ShowDates;
+      node.ShowPhotos = ShowPhotos;
+      node.DisplayYear = displayYear;
       if (clickEvent)
         node.Click += nodeClickHandler;
 
@@ -265,7 +281,7 @@ namespace FamilyShow.Controls.Diagram
     {
       foreach (Person spouse in spouses)
       {
-        if (!personLookup.ContainsKey(spouse))
+        if (ShouldShowSpouse(person, married) && !personLookup.ContainsKey(spouse))
         {
           // Spouse node.
           DiagramNode node = CreateNode(spouse, nodeType, true, scale);
@@ -274,9 +290,20 @@ namespace FamilyShow.Controls.Diagram
           // Add connection.
           DiagramConnectorNode connectorNode = new DiagramConnectorNode(node, group, row);
           personLookup.Add(node.Person, connectorNode);
-          connections.Add(new MarriedDiagramConnector(married, personLookup[person], connectorNode));
+          AddConnection(new MarriedDiagramConnector(married, personLookup[person], connectorNode));
         }
       }
+    }
+
+    private bool ShouldShowSpouse(Person person, bool married)
+    {
+      if (HideInLaws && person != family.Current)
+        return false;
+      if (person == family.Current && married && HideCurrentSpouse)
+        return false;
+      if (person == family.Current && !married && HidePreviousSpouses)
+        return false;
+      return true;
     }
 
     #endregion
@@ -313,12 +340,15 @@ namespace FamilyShow.Controls.Diagram
           NodeType.Spouse, scaleRelated, false);
 
       // Siblings.
-      Collection<Person> siblings = person.Siblings;
-      AddSiblingNodes(row, leftGroup, siblings, NodeType.Sibling, scaleRelated);
+      if (!HideSiblings)
+      {
+        Collection<Person> siblings = person.Siblings;
+        AddSiblingNodes(row, leftGroup, siblings, NodeType.Sibling, scaleRelated);
 
-      // Half siblings.
-      Collection<Person> halfSiblings = person.HalfSiblings;
-      AddSiblingNodes(row, leftGroup, halfSiblings, NodeType.SiblingLeft, scaleRelated);
+        // Half siblings.
+        Collection<Person> halfSiblings = person.HalfSiblings;
+        AddSiblingNodes(row, leftGroup, halfSiblings, NodeType.SiblingLeft, scaleRelated);
+      }
 
       if (leftGroup.Nodes.Count > 0)
       {
@@ -416,13 +446,16 @@ namespace FamilyShow.Controls.Diagram
             NodeType.Spouse, scaleRelated, false);
 
         // Siblings.
-        Collection<Person> siblings = person.Siblings;
-        AddSiblingNodes(row, group, siblings, NodeType.Sibling, scaleRelated);
+        if (!HideAuntsAndUncles && MaximumGenerations > 1)
+        {
+          Collection<Person> siblings = person.Siblings;
+          AddSiblingNodes(row, group, siblings, NodeType.Sibling, scaleRelated);
 
-        // Half siblings.
-        Collection<Person> halfSiblings = person.HalfSiblings;
-        AddSiblingNodes(row, group, halfSiblings, left ?
-            NodeType.SiblingLeft : NodeType.SiblingRight, scaleRelated);
+          // Half siblings.
+          Collection<Person> halfSiblings = person.HalfSiblings;
+          AddSiblingNodes(row, group, halfSiblings, left ?
+              NodeType.SiblingLeft : NodeType.SiblingRight, scaleRelated);
+        }
 
         // Connections.
         AddChildConnections(person);
@@ -462,7 +495,7 @@ namespace FamilyShow.Controls.Diagram
         if (personLookup.ContainsKey(parent) &&
             personLookup.ContainsKey(child))
         {
-          connections.Add(new ChildDiagramConnector(
+          AddConnection(new ChildDiagramConnector(
               personLookup[parent], personLookup[child]));
         }
       }
@@ -478,7 +511,7 @@ namespace FamilyShow.Controls.Diagram
         if (personLookup.ContainsKey(parent) &&
             personLookup.ContainsKey(child))
         {
-          connections.Add(new ChildDiagramConnector(
+          AddConnection(new ChildDiagramConnector(
               personLookup[parent], personLookup[child]));
         }
       }
@@ -508,7 +541,7 @@ namespace FamilyShow.Controls.Diagram
             if (personLookup.ContainsKey(person) &&
                 personLookup.ContainsKey(spouse))
             {
-              connections.Add(new MarriedDiagramConnector(true,
+              AddConnection(new MarriedDiagramConnector(true,
                   personLookup[person], personLookup[spouse]));
             }
           }
@@ -519,12 +552,21 @@ namespace FamilyShow.Controls.Diagram
             if (personLookup.ContainsKey(person) &&
                 personLookup.ContainsKey(spouse))
             {
-              connections.Add(new MarriedDiagramConnector(false,
+              AddConnection(new MarriedDiagramConnector(false,
                   personLookup[person], personLookup[spouse]));
             }
+
           }
         }
       }
+    }
+
+    private void AddConnection(DiagramConnector connector)
+    {
+      connector.ShowDates = ShowDates;
+      connector.ShowBloodlines = ShowBloodlines;
+      connector.HideFiltered = HideFiltered;
+      connections.Add(connector);
     }
 
     #endregion
@@ -544,8 +586,6 @@ namespace FamilyShow.Controls.Diagram
       connections.Clear();
       personLookup.Clear();
 
-      // Time filter.
-      displayYear = DateTime.Now.Year;
     }
 
     /// <summary>

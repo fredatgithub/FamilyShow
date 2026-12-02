@@ -90,6 +90,9 @@ namespace FamilyShow.Controls.Diagram
     // Timer used with the repopulating animation.
     private DispatcherTimer animationTimer = new DispatcherTimer();
 
+    private bool showGenerationOutline;
+    private bool hideFiltered;
+
 #if DEBUG
     // Flag if the row and group borders should be drawn.
     bool displayBorder;
@@ -105,6 +108,119 @@ namespace FamilyShow.Controls.Diagram
       if (DiagramUpdated != null)
       {
         DiagramUpdated(this, EventArgs.Empty);
+      }
+    }
+
+    private ContextMenu CreateNodeContextMenu(DiagramNode node)
+    {
+      ContextMenu menu = new ContextMenu();
+      MenuItem immediateFamily = CreateMenuItem("Diagram_ShowImmediateFamily",
+          logic.MaximumGenerations == 1, true, () =>
+          {
+            logic.MaximumGenerations = 1;
+            logic.HideAncestors = false;
+            logic.HideDescendants = false;
+          }, node);
+      MenuItem allGenerations = CreateMenuItem("Diagram_ShowAllGenerations",
+          logic.MaximumGenerations != 1, true, () =>
+          {
+            logic.MaximumGenerations = int.MaxValue;
+            logic.HideAncestors = false;
+            logic.HideDescendants = false;
+          }, node);
+      immediateFamily.Click += (_, _) => allGenerations.IsChecked = false;
+      allGenerations.Click += (_, _) => immediateFamily.IsChecked = false;
+      menu.Items.Add(immediateFamily);
+      menu.Items.Add(allGenerations);
+      menu.Items.Add(new Separator());
+      menu.Items.Add(CreateToggleMenuItem("Diagram_HideDescendants", logic.HideDescendants,
+          value => logic.HideDescendants = value, node));
+      menu.Items.Add(CreateToggleMenuItem("Diagram_HideAncestors", logic.HideAncestors,
+          value => logic.HideAncestors = value, node));
+      menu.Items.Add(CreateToggleMenuItem("Diagram_HideSiblings", logic.HideSiblings,
+          value => logic.HideSiblings = value, node));
+      menu.Items.Add(CreateToggleMenuItem("Diagram_HideAuntsAndUncles", logic.HideAuntsAndUncles,
+          value => logic.HideAuntsAndUncles = value, node));
+      menu.Items.Add(CreateToggleMenuItem("Diagram_HideInLaws", logic.HideInLaws,
+          value => logic.HideInLaws = value, node));
+      menu.Items.Add(CreateToggleMenuItem("Diagram_HideCurrentSpouse", logic.HideCurrentSpouse,
+          value => logic.HideCurrentSpouse = value, node));
+      menu.Items.Add(CreateToggleMenuItem("Diagram_HidePreviousSpouses", logic.HidePreviousSpouses,
+          value => logic.HidePreviousSpouses = value, node));
+      menu.Items.Add(new Separator());
+      menu.Items.Add(CreateToggleMenuItem("Diagram_HideDates", !logic.ShowDates,
+          value => logic.ShowDates = !value, node));
+      menu.Items.Add(CreateToggleMenuItem("Diagram_ShowPhotos", logic.ShowPhotos,
+          value => logic.ShowPhotos = value, node));
+      menu.Items.Add(CreateToggleMenuItem("Diagram_ShowGenerationOutline", showGenerationOutline,
+          value => showGenerationOutline = value, node));
+      menu.Items.Add(CreateToggleMenuItem("Diagram_ShowBloodlines", logic.ShowBloodlines,
+          value => logic.ShowBloodlines = value, node));
+      menu.Items.Add(CreateToggleMenuItem("Diagram_HideFiltered", hideFiltered,
+          value =>
+          {
+            hideFiltered = value;
+            logic.HideFiltered = value;
+          }, node));
+      return menu;
+    }
+
+    private MenuItem CreateToggleMenuItem(string resourceKey, bool isChecked,
+        Action<bool> update, DiagramNode node)
+    {
+      return CreateMenuItem(resourceKey, isChecked, false,
+          () => update(!isChecked), node, update);
+    }
+
+    private MenuItem CreateMenuItem(string resourceKey, bool isChecked,
+        bool isCheckable, Action update, DiagramNode node,
+        Action<bool> toggleUpdate = null)
+    {
+      MenuItem item = new MenuItem
+      {
+        Header = LocalizationManager.GetString(resourceKey),
+        IsCheckable = isCheckable || toggleUpdate != null,
+        IsChecked = isChecked
+      };
+      item.Click += (_, _) =>
+      {
+        if (toggleUpdate != null)
+        {
+          toggleUpdate(item.IsChecked);
+        }
+        else
+        {
+          update();
+        }
+        ApplyNodeOptions(node);
+      };
+      return item;
+    }
+
+    private void ApplyNodeOptions(DiagramNode node)
+    {
+      if (logic.Family.Current != node.Person)
+      {
+        logic.Family.Current = node.Person;
+      }
+      else
+      {
+        UpdateDiagram();
+        InvalidateMeasure();
+        InvalidateArrange();
+        InvalidateVisual();
+      }
+    }
+
+    private void UpdateFilteredVisibility()
+    {
+      foreach (DiagramConnectorNode connectorNode in logic.PersonLookup.Values)
+      {
+        DiagramNode node = connectorNode.Node;
+        if (hideFiltered && node.IsFiltered)
+          node.Visibility = Visibility.Collapsed;
+        else if (node.Visibility == Visibility.Collapsed)
+          node.Visibility = Visibility.Visible;
       }
     }
 
@@ -146,6 +262,7 @@ namespace FamilyShow.Controls.Diagram
       {
         // Filter nodes and connections based on the year.
         logic.DisplayYear = value;
+        UpdateFilteredVisibility();
         InvalidateVisual();
       }
     }
@@ -344,6 +461,16 @@ namespace FamilyShow.Controls.Diagram
           connector.Draw(drawingContext);
         }
       }
+
+      if (showGenerationOutline)
+      {
+        Pen outlinePen = new Pen(Brushes.DimGray, 1);
+        foreach (DiagramRow row in rows)
+        {
+          drawingContext.DrawRectangle(null, outlinePen,
+              new Rect(row.Location, row.DesiredSize));
+        }
+      }
     }
 
 
@@ -433,6 +560,8 @@ namespace FamilyShow.Controls.Diagram
         }
       }
 
+      UpdateFilteredVisibility();
+
       // Redraw connector lines.
       InvalidateVisual();
 
@@ -474,25 +603,45 @@ namespace FamilyShow.Controls.Diagram
 
       DiagramRow childRow = primaryRow;
       DiagramRow parentRow = primaryRow;
+      int childGenerations = 0;
+      int parentGenerations = 0;
 
       while (nodeCount < Const.MaximumNodes && (childRow != null || parentRow != null))
       {
         // Child Row.
-        if (childRow != null)
+        if (childRow != null && !logic.HideDescendants &&
+            childGenerations < logic.MaximumGenerations)
         {
           childRow = AddChildRow(childRow);
+          childGenerations++;
+        }
+        else
+        {
+          childRow = null;
         }
 
         // Parent row.
-        if (parentRow != null)
+        if (parentRow != null && !logic.HideAncestors &&
+            parentGenerations < logic.MaximumGenerations)
         {
           nodeScale *= Const.GenerationMultiplier;
           parentRow = AddParentRow(parentRow, nodeScale);
+          parentGenerations++;
+        }
+        else
+        {
+          parentRow = null;
         }
 
         // See if reached node limit yet.                                       
         nodeCount = NodeCount;
       }
+
+      foreach (DiagramConnectorNode connectorNode in logic.PersonLookup.Values)
+      {
+        connectorNode.Node.ContextMenu = CreateNodeContextMenu(connectorNode.Node);
+      }
+      UpdateFilteredVisibility();
 
       // Raise event so others know the diagram was updated.
       OnDiagramUpdated();

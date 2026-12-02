@@ -208,6 +208,20 @@
 	<data name="FamilyData_AgeDistribution" xml:space="preserve"><value>Altersverteilung</value></data>
 	<data name="FamilyData_Birthdays" xml:space="preserve"><value>Geburtstage</value></data>
 	<data name="Filter_Clear" xml:space="preserve"><value>Filtertext löschen</value></data>
+	<data name="Diagram_ShowImmediateFamily" xml:space="preserve"><value>Nur direkte Familie anzeigen</value></data>
+	<data name="Diagram_ShowAllGenerations" xml:space="preserve"><value>Alle Generationen anzeigen</value></data>
+	<data name="Diagram_HideDescendants" xml:space="preserve"><value>Nachkommen ausblenden</value></data>
+	<data name="Diagram_HideAncestors" xml:space="preserve"><value>Vorfahren ausblenden</value></data>
+	<data name="Diagram_HideSiblings" xml:space="preserve"><value>Geschwister ausblenden</value></data>
+	<data name="Diagram_HideAuntsAndUncles" xml:space="preserve"><value>Tanten und Onkel ausblenden</value></data>
+	<data name="Diagram_HideInLaws" xml:space="preserve"><value>Angeheiratete Verwandte ausblenden</value></data>
+	<data name="Diagram_HideCurrentSpouse" xml:space="preserve"><value>Aktuellen Ehepartner ausblenden</value></data>
+	<data name="Diagram_HidePreviousSpouses" xml:space="preserve"><value>Frühere Ehepartner ausblenden</value></data>
+	<data name="Diagram_HideDates" xml:space="preserve"><value>Daten ausblenden</value></data>
+	<data name="Diagram_ShowPhotos" xml:space="preserve"><value>Fotos anzeigen</value></data>
+	<data name="Diagram_ShowGenerationOutline" xml:space="preserve"><value>Generationsumriss anzeigen</value></data>
+	<data name="Diagram_ShowBloodlines" xml:space="preserve"><value>Blutsverwandtschaft anzeigen</value></data>
+	<data name="Diagram_HideFiltered" xml:space="preserve"><value>Gefilterte Personen ausblenden</value></data>
 	<data name="Diagram_ShowOutline" xml:space="preserve"><value>Stammbaumübersicht anzeigen</value></data>
 	<data name="Diagram_AddPersonAs" xml:space="preserve"><value>Neue Person hinzufügen als</value></data>
 	<data name="Dialog_AllFiles" xml:space="preserve"><value>Alle Dateien (*.*)</value></data>
