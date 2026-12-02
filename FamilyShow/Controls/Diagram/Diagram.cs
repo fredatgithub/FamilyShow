@@ -111,6 +111,25 @@ namespace FamilyShow.Controls.Diagram
       }
     }
 
+    public void RefreshLocalizedContextMenus()
+    {
+      if (logic?.PersonLookup != null)
+      {
+        foreach (DiagramConnectorNode connectorNode in logic.PersonLookup.Values)
+        {
+          connectorNode.Node.ContextMenu = CreateNodeContextMenu(connectorNode.Node);
+        }
+      }
+
+#if DEBUG
+      if (ContextMenu?.Items.Count > 0 &&
+          ContextMenu.Items[0] is MenuItem menuItem)
+      {
+        menuItem.Header = LocalizationManager.GetString("Diagram_ShowOutline");
+      }
+#endif
+    }
+
     private ContextMenu CreateNodeContextMenu(DiagramNode node)
     {
       ContextMenu menu = new ContextMenu

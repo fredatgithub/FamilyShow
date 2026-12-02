@@ -65,6 +65,11 @@ namespace FamilyShow
       }
     }
 
+    public void RefreshLocalizedContextMenus()
+    {
+      Diagram.RefreshLocalizedContextMenus();
+    }
+
     #endregion
 
     public DiagramViewer()

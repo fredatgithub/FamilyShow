@@ -103,6 +103,7 @@ namespace FamilyShow
       GermanLanguageMenu.IsChecked = language == "de";
       SpanishLanguageMenu.IsChecked = language == "es";
       DetailsControl.RefreshLocalizedComboBoxItems();
+      DiagramControl.RefreshLocalizedContextMenus();
       BuildOpenMenu();
       BuildSkinsMenu();
     }

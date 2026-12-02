@@ -1,3 +1,7 @@
+Version 4.2.1.0 (2026-12-02)
+--
+Translate context menu items
+
 Version 4.2.0.0 (2026-12-02)
 --
 Add context menu that was in the previous version of Family. 
