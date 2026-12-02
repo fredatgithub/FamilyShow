@@ -113,7 +113,11 @@ namespace FamilyShow.Controls.Diagram
 
     private ContextMenu CreateNodeContextMenu(DiagramNode node)
     {
-      ContextMenu menu = new ContextMenu();
+      ContextMenu menu = new ContextMenu
+      {
+        Background = Brushes.White,
+        Foreground = Brushes.Black
+      };
       MenuItem immediateFamily = CreateMenuItem("Diagram_ShowImmediateFamily",
           logic.MaximumGenerations == 1, true, () =>
           {
@@ -180,7 +184,9 @@ namespace FamilyShow.Controls.Diagram
       {
         Header = LocalizationManager.GetString(resourceKey),
         IsCheckable = isCheckable || toggleUpdate != null,
-        IsChecked = isChecked
+        IsChecked = isChecked,
+        Background = Brushes.White,
+        Foreground = Brushes.Black
       };
       item.Click += (_, _) =>
       {

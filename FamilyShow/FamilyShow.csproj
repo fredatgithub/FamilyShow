@@ -10,8 +10,8 @@
     <Copyright>Microsoft Ms-PL 2009 - Modifications Freddy Juhel 2016-2026</Copyright>
     <PackageProjectUrl>https://github.com/fredatgithub/FamilyShow</PackageProjectUrl>
     <RepositoryUrl>https://github.com/fredatgithub/FamilyShow/releases</RepositoryUrl>
-    <AssemblyVersion>4.1.2.0</AssemblyVersion>
-    <FileVersion>4.1.2.0</FileVersion>
+    <AssemblyVersion>4.2.0.0</AssemblyVersion>
+    <FileVersion>4.2.0.0</FileVersion>
     <ApplicationIcon>FamilyShow.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
