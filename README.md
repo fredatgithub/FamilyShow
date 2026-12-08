@@ -52,3 +52,12 @@ With the application, open this file: **Windsor.family**
 
 Now you can see the Windsor family and add royal members if you like.
 
+## Star History
+
+<a href="https://www.star-history.com/?repos=fredatgithub%2Ffamilyshow&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=fredatgithub/familyshow&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=fredatgithub/familyshow&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=fredatgithub/familyshow&type=date&legend=top-left" />
+ </picture>
+</a>
